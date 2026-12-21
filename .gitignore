@@ -1,0 +1,32 @@
+
+# Arquivos temporários do sistema
+Thumbs.db
+.DS_Store
+
+# Gradle
+.gradle/
+build/
+
+# Arquivos de IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.settings/
+.classpath
+
+# Arquivos gerados
+out/
+bin/
+
+# Banco de dados local e backups
+dados/
+dados_backup/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Arquivos de log
+*.log
+

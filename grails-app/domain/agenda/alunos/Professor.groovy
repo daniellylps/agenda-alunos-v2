@@ -1,0 +1,20 @@
+package agenda.alunos
+
+class Professor {
+
+    String nome
+    String email
+    String cpf
+
+   static belongsTo = [usuario: Usuario, disciplina: Disciplina]
+
+    static constraints = {
+        nome blank: false
+        email email: true, blank: false
+        cpf blank: false, unique: true
+    }
+
+    String toString() {
+        return nome
+    }
+}

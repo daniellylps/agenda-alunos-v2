@@ -1,0 +1,363 @@
+﻿/* =========================================
+   AGENDA ALUNOS - IDENTIDADE VISUAL
+   ========================================= */
+
+:root {
+    --verde-escuro: #163d32;
+    --verde: #21845b;
+    --verde-claro: #eaf4ee;
+    --fundo: #f5f7f6;
+    --texto: #26352d;
+    --cinza: #718078;
+    --borda: #e3eae5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+}
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    min-height: 100vh;
+    background: var(--verde-escuro);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 17px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 28px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    background: rgba(255,255,255,.13);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.sidebar-brand h5 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 19px;
+}
+
+.sidebar-brand small {
+    color: #c5d8ce;
+}
+
+.sidebar-content {
+    padding-top: 28px;
+}
+
+.menu-label {
+    display: block;
+    padding: 0 10px 13px;
+    color: #a9c5b7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: #e4eee8;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.sidebar-link i {
+    font-size: 18px;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,.13);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 18px 10px 5px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    color: #c5d8ce;
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ÁREA PRINCIPAL */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-header {
+    min-height: 78px;
+    background: white;
+    border-bottom: 1px solid var(--borda);
+    padding: 15px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-title span {
+    color: var(--cinza);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.header-title h6 {
+    margin: 4px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.header-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--verde-claro);
+    color: var(--verde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.page-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 35px;
+    flex: 1;
+}
+
+.app-footer {
+    padding: 20px 35px;
+    border-top: 1px solid var(--borda);
+    background: white;
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+/* PÁGINA INICIAL */
+
+.welcome-banner {
+    background: linear-gradient(120deg, #163d32, #287b57);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.welcome-banner h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.welcome-banner p {
+    color: #e1eee6;
+    margin: 0;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+.section-heading {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 28px 0 18px;
+}
+
+.dashboard-card {
+    display: block;
+    height: 100%;
+    padding: 23px;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--texto);
+    transition: .2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    border-color: #a8cbb6;
+    box-shadow: 0 7px 20px rgba(22,61,50,.08);
+    color: var(--verde);
+}
+
+.dashboard-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.dashboard-card h5 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.dashboard-card p {
+    color: var(--cinza);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* FORMULÁRIOS E TABELAS */
+
+.page-content .container,
+.page-content .container-fluid {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.page-content .table {
+    background: white;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.page-content .table thead th {
+    color: #68766c;
+    background: #f0f5f1;
+    font-size: 12px;
+    padding: 15px;
+}
+
+.page-content .table tbody td {
+    padding: 14px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.page-content .btn-success {
+    background: var(--verde);
+    border-color: var(--verde);
+}
+
+.page-content .btn-success:hover {
+    background: var(--verde-escuro);
+    border-color: var(--verde-escuro);
+}
+
+.page-content input,
+.page-content select,
+.page-content textarea {
+    max-width: 100%;
+}
+
+.mobile-menu-button,
+.mobile-navigation {
+    display: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .app-wrapper {
+        display: block;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .top-header {
+        padding: 13px 18px;
+    }
+
+    .mobile-menu-button {
+        display: block;
+        border: 0;
+        background: var(--verde-claro);
+        color: var(--verde-escuro);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 20px;
+    }
+
+    .mobile-navigation {
+        background: var(--verde-escuro);
+        padding: 12px 18px;
+    }
+
+    .mobile-navigation.show {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .mobile-navigation a {
+        color: white;
+        text-decoration: none;
+        padding: 11px 5px;
+        border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .page-content {
+        padding: 20px 16px;
+    }
+
+    .welcome-banner {
+        padding: 25px 20px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 23px;
+    }
+
+    .app-footer {
+        padding: 17px;
+    }
+}

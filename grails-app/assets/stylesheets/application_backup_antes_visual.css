@@ -1,0 +1,55 @@
+
+/* LISTAGENS DO AGENDA-ALUNOS */
+
+.page-content .container-fluid {
+    max-width: 1400px;
+}
+
+.page-content .table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.page-content .table thead th {
+    font-size: 11px;
+    letter-spacing: .6px;
+    color: #68766c;
+    background: #f4f8f4;
+    border-bottom: 1px solid #e5ebe5;
+    padding: 16px;
+}
+
+.page-content .table tbody td {
+    padding: 16px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.page-content .table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.page-content .table-hover tbody tr:hover {
+    background-color: #f7faf7;
+}
+
+.page-content .btn-success {
+    background-color: #16834a;
+    border-color: #16834a;
+}
+
+.page-content .btn-success:hover {
+    background-color: #116b3b;
+    border-color: #116b3b;
+}
+
+.page-content .pagination .page-link {
+    color: #16834a;
+    border-radius: 6px;
+    margin: 0 2px;
+}
+
+.page-content .pagination .active .page-link {
+    background-color: #16834a;
+    border-color: #16834a;
+    color: white;
+}

@@ -1,0 +1,15 @@
+package agenda.alunos
+
+class UrlMappings {
+
+    static mappings = {
+        // Redireciona a raiz "/" para a listagem de usuários
+        "/"(controller: "usuario", action: "index")
+
+        // Mapeamento dinâmico padrão simples para controllers/ações
+        "/$controller/$action?/$id?"()
+
+        "500"(view:'/error')
+        "404"(view:'/notFound')
+    }
+}
