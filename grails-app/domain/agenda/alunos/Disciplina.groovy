@@ -6,7 +6,7 @@ class Disciplina {
     String serie
     String curso
 
-    static belongsTo = [professor: Professor, Aluno]
+    static belongsTo = [professor: Professor]
     static hasMany = [alunos: Aluno, atividades: Atividade]
 
     static constraints = {
