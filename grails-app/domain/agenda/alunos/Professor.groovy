@@ -6,7 +6,8 @@ class Professor {
     String email
     String cpf
 
-   static belongsTo = [usuario: Usuario, disciplina: Disciplina]
+    static belongsTo = [usuario: Usuario]
+    static hasMany = [disciplinas: Disciplina]
 
     static constraints = {
         nome blank: false
