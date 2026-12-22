@@ -1,3 +1,4 @@
+
 package agenda.alunos
 
 class Tarefa {
@@ -8,7 +9,10 @@ class Tarefa {
     Date dataInicio
     Date dataConclusao
 
-    static belongsTo = [aluno: Aluno, atividade: Atividade]
+    static belongsTo = [
+        aluno: Aluno,
+        atividade: Atividade
+    ]
 
     static constraints = {
         titulo blank: false
@@ -16,5 +20,6 @@ class Tarefa {
         status inList: ["Pendente", "Em andamento", "Concluída"]
         dataInicio nullable: false
         dataConclusao nullable: true
+        atividade nullable: true
     }
 }

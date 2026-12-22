@@ -1,3 +1,4 @@
+
 package agenda.alunos
 
 class Aluno {
@@ -10,7 +11,11 @@ class Aluno {
     String cpf
 
     static belongsTo = [usuario: Usuario]
-    static hasMany = [disciplinas: Disciplina, tarefas: Tarefa]
+
+    static hasMany = [
+        disciplinas: Disciplina,
+        tarefas: Tarefa
+    ]
 
     static constraints = {
         nome blank: false
@@ -19,6 +24,7 @@ class Aluno {
         curso blank: false
         turma blank: false
         cpf blank: false, unique: true
+        usuario nullable: false, unique: true
     }
 
     String toString() {
