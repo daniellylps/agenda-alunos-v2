@@ -28,6 +28,17 @@ class DisciplinaController {
             return
         }
 
+        // Vincula os alunos selecionados no cadastro
+        def alunoIds = params.list('alunos')
+        if (alunoIds) {
+            alunoIds.each { id ->
+                def aluno = Aluno.get(id)
+                if (aluno) {
+                    disciplina.addToAlunos(aluno)
+                }
+            }
+        }
+
         try {
             disciplinaService.save(disciplina)
         } catch (ValidationException e) {
@@ -52,6 +63,16 @@ class DisciplinaController {
         if (disciplina == null) {
             notFound()
             return
+        }
+
+        // Limpa os vínculos antigos e salva os alunos selecionados
+        disciplina.alunos?.clear()
+        def alunoIds = params.list('alunos')
+        alunoIds.each { id ->
+            def aluno = Aluno.get(id)
+            if (aluno) {
+                disciplina.addToAlunos(aluno)
+            }
         }
 
         try {
