@@ -1,54 +1,33 @@
 @{ model="agenda.alunos.Tarefa tarefa" }
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
     <meta name="layout" content="main" />
-    <g:set var="entityName" value="${message(code: 'tarefa.label', default: 'Tarefa')}" />
-    <title><g:message code="default.edit.label" args="[entityName]" /></title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editar tarefa | Agenda Alunos</title>
 </head>
 <body>
-<div id="content" role="main">
-    <div class="container">
-        <section class="row">
-            <a href="#edit-tarefa" class="visually-hidden-focusable" tabindex="-1"><g:message code="default.link.skip.label" default="Skip to content&hellip;"/></a>
-            <nav class="navbar navbar-expand-lg bg-body-tertiary">
-                <ul class="navbar-nav container-fluid">
-                    <li class="nav-item"><a class="nav-link btn" aria-label="Home" href="${createLink(uri: '/')}">
-                        <i class="bi-house"></i> <g:message code="default.home.label"/></a>
-                    </li>
-                    <li class="nav-item"><g:link class="nav-link btn" aria-label="List" action="index">
-                        <i class="bi-database"></i> <g:message code="default.list.label" args="[entityName]" /></g:link>
-                    </li>
-                    <li class="nav-item me-lg-auto">
-                        <g:link class="nav-link btn" aria-label="List" action="create"><i class="bi-database-add"></i> <g:message code="default.new.label" args="[entityName]" /></g:link>
-                    </li>
-                </ul>
-            </nav>
-        </section>
-        <section class="row">
-            <div id="edit-tarefa" class="col-12 content scaffold-edit" role="main">
-                <h1><g:message code="default.edit.label" args="[entityName]" /></h1>
-                <g:flashMessages />
-                <g:hasErrors bean="${this.tarefa}">
-                    <ul class="alert alert-danger list-unstyled" role="alert">
-                        <g:eachError bean="${this.tarefa}" var="error">
-                            <li <g:if test="${error in org.springframework.validation.FieldError}">data-field-id="${error.field}"</g:if>><i class="bi-exclamation-circle"></i> <g:message error="${error}"/></li>
-                        </g:eachError>
-                    </ul>
-                </g:hasErrors>
-                <g:form resource="${this.tarefa}" controller="${controllerName}" method="PUT">
-                    <g:hiddenField name="version" value="${this.tarefa?.version}" />
-                    <fieldset class="form">
-                        <f:all bean="tarefa" class="row" requiredClass="mb-3 required" labelClass="col-sm-2 col-form-label text-sm-end" divClass="col-sm-10" widget-class="form-control" widget-invalidClass="is-invalid" widget-selectDateClass="w-auto form-select d-inline" widget-checkBoxClass="form-check-input align-middle" />
-                    </fieldset>
-                    <fieldset class="bg-body-tertiary">
-                        <button class="btn btn-outline-primary" type="submit">
-                            <i class="bi-floppy"></i> ${message(code: 'default.button.update.label', default: 'Update')}
-                        </button>
-                    </fieldset>
-                </g:form>
+<div class="page-content task-form-page">
+    <div class="task-page-header">
+        <div><span class="task-eyebrow">ORGANIZAÇÃO PESSOAL</span><h1>Editar tarefa</h1><p>Atualize as informações e o andamento desta tarefa.</p></div>
+        <g:link class="btn btn-outline-secondary" action="index"><i class="bi bi-arrow-left"></i> Voltar</g:link>
+    </div>
+    <div class="task-form-card">
+        <g:hasErrors bean="${this.tarefa}">
+            <div class="alert alert-danger"><g:eachError bean="${this.tarefa}" var="error"><div><g:message error="${error}" /></div></g:eachError></div>
+        </g:hasErrors>
+        <g:form resource="${this.tarefa}" controller="tarefa" method="PUT" class="task-data-form">
+            <g:hiddenField name="version" value="${this.tarefa?.version}" />
+            <div class="task-form-intro"><h2>Dados da tarefa</h2><p>Faça as alterações necessárias.</p></div>
+            <fieldset class="form">
+                <f:all bean="tarefa" class="row g-3" requiredClass="mb-3 required" labelClass="col-sm-3 col-form-label" divClass="col-sm-9" widget-class="form-control" widget-invalidClass="is-invalid" widget-selectDateClass="form-select" widget-checkBoxClass="form-check-input" />
+            </fieldset>
+            <div class="task-form-actions">
+                <g:link class="btn btn-outline-secondary" action="index">Cancelar</g:link>
+                <button class="btn btn-success task-save-button" type="submit"><i class="bi bi-check-lg"></i> Salvar alterações</button>
             </div>
-        </section>
+        </g:form>
     </div>
 </div>
 </body>

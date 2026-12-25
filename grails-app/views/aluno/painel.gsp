@@ -1,67 +1,74 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta name="layout" content="main"/>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Painel do Aluno | Agenda Alunos</title>
 </head>
-
 <body>
-<div class="container-fluid py-4">
+<div class="dashboard-page">
+    <section class="dashboard-welcome">
+        <div>
+            <span class="dashboard-eyebrow"><i class="bi bi-sun"></i> PAINEL DO ALUNO</span>
+            <h1>Olá, ${aluno.nome}!</h1>
+            <p>Que tal organizar o que precisa fazer e reservar um tempo para você?</p>
+        </div>
+        <div class="welcome-decoration"><i class="bi bi-calendar2-check"></i></div>
+    </section>
 
-    <div class="mb-4">
-        <h2 class="fw-bold">Bem-vindo(a), ${aluno.nome}!</h2>
-        <p class="text-muted">
-            Este é seu espaço de organização acadêmica e pessoal.
-        </p>
-    </div>
-
-    <div class="row g-4">
-
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <i class="bi bi-calendar-week fs-2 text-success"></i>
-                    <h5 class="mt-3">Minha Rotina</h5>
-                    <p class="text-muted">Organize seus compromissos e horários.</p>
-                </div>
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="dashboard-eyebrow">SEU ESPAÇO</span>
+                <h2>Organize sua rotina</h2>
+                <p>Acesse suas ferramentas para acompanhar compromissos e responsabilidades.</p>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <i class="bi bi-journal-check fs-2 text-success"></i>
-                    <h5 class="mt-3">Minhas Tarefas</h5>
-                    <p class="text-muted">Acompanhe suas tarefas e atividades.</p>
-                </div>
+        <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-4">
+                <g:link controller="atividade" action="index" class="feature-card">
+                    <div class="feature-icon icon-calendar"><i class="bi bi-calendar-week"></i></div>
+                    <h3>Minha rotina</h3>
+                    <p>Consulte as atividades e os compromissos cadastrados.</p>
+                    <span class="feature-action">Ver atividades <i class="bi bi-arrow-right"></i></span>
+                </g:link>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <g:link controller="tarefa" action="index" class="feature-card">
+                    <div class="feature-icon icon-task"><i class="bi bi-check2-square"></i></div>
+                    <h3>Minhas tarefas</h3>
+                    <p>Acompanhe suas tarefas e o andamento de cada uma.</p>
+                    <span class="feature-action">Ver tarefas <i class="bi bi-arrow-right"></i></span>
+                </g:link>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <g:link controller="disciplina" action="index" class="feature-card">
+                    <div class="feature-icon icon-book"><i class="bi bi-journal-bookmark"></i></div>
+                    <h3>Minhas disciplinas</h3>
+                    <p>Consulte as disciplinas relacionadas à sua vida acadêmica.</p>
+                    <span class="feature-action">Ver disciplinas <i class="bi bi-arrow-right"></i></span>
+                </g:link>
             </div>
         </div>
+    </section>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-                    <i class="bi bi-book fs-2 text-success"></i>
-                    <h5 class="mt-3">Minhas Disciplinas</h5>
-                    <p class="text-muted">Consulte suas disciplinas cadastradas.</p>
-                </div>
+    <section class="profile-panel">
+        <div class="profile-panel-heading">
+            <div class="profile-avatar"><i class="bi bi-person"></i></div>
+            <div>
+                <span class="dashboard-eyebrow">DADOS CADASTRAIS</span>
+                <h2>Meu perfil</h2>
             </div>
         </div>
-
-    </div>
-
-    <div class="card shadow-sm mt-4">
-        <div class="card-body">
-            <h5 class="fw-bold">Meu perfil</h5>
-            <p><strong>Nome:</strong> ${aluno.nome}</p>
-            <p><strong>Curso:</strong> ${aluno.curso}</p>
-            <p><strong>Turma:</strong> ${aluno.turma}</p>
-            <p class="mb-0"><strong>Matrícula:</strong> ${aluno.matricula}</p>
+        <div class="profile-details">
+            <div><span>Nome</span><strong>${aluno.nome}</strong></div>
+            <div><span>Curso</span><strong>${aluno.curso}</strong></div>
+            <div><span>Turma</span><strong>${aluno.turma}</strong></div>
+            <div><span>Matrícula</span><strong>${aluno.matricula}</strong></div>
         </div>
-    </div>
-
+    </section>
 </div>
 </body>
 </html>

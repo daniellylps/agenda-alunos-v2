@@ -1,48 +1,37 @@
 @{ model="agenda.alunos.Tarefa tarefa" }
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
     <meta name="layout" content="main" />
-    <g:set var="entityName" value="${message(code: 'tarefa.label', default: 'Tarefa')}" />
-    <title><g:message code="default.show.label" args="[entityName]" /></title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detalhes da tarefa | Agenda Alunos</title>
 </head>
 <body>
-<div id="content" role="main">
-    <div class="container">
-        <section class="row">
-            <a href="#show-tarefa" class="visually-hidden-focusable" tabindex="-1"><g:message code="default.link.skip.label" default="Skip to content&hellip;"/></a>
-            <nav class="navbar navbar-expand-lg bg-body-tertiary">
-                <ul class="navbar-nav container-fluid">
-                    <li class="nav-item"><a class="nav-link btn" aria-label="Home" href="${createLink(uri: '/')}">
-                        <i class="bi-house"></i> <g:message code="default.home.label"/></a>
-                    </li>
-                    <li class="nav-item"><g:link class="nav-link btn" aria-label="List" action="index">
-                        <i class="bi-database"></i> <g:message code="default.list.label" args="[entityName]" /></g:link>
-                    </li>
-                    <li class="nav-item me-lg-auto">
-                        <g:link class="nav-link btn" aria-label="List" action="create"><i class="bi-database-add"></i> <g:message code="default.new.label" args="[entityName]" /></g:link>
-                    </li>
-                </ul>
-            </nav>
-        </section>
-        <section class="row">
-            <div id="show-tarefa" class="col-12 content scaffold-show" role="main">
-                <h1><g:message code="default.show.label" args="[entityName]" /></h1>
-                <g:flashMessages />
-                <f:display bean="tarefa" listClass="container" listItemClass="row mb-3" labelClass="form-label col-sm-3 text-sm-end" valueClass="col-sm-9" />
-                <g:form resource="${this.tarefa}" controller="${controllerName}" method="DELETE">
-                    <fieldset class="bg-body-tertiary">
-                        <g:link class="btn btn-outline-primary" action="edit" resource="${this.tarefa}" controller="${controllerName}">
-                            <i class="bi-pencil-square"></i> <g:message code="default.button.edit.label" default="Edit" />
-                        </g:link>
-                        <button class="btn btn-outline-primary" type="submit" onclick="return confirm('${message(code: 'default.button.delete.confirm.message', default: 'Are you sure?')}');">
-                            <i class="bi-trash"></i> ${message(code: 'default.button.delete.label', default: 'Delete')}
-                        </button>
-                    </fieldset>
-                </g:form>
-            </div>
-        </section>
-    </div>
+<div class="task-page task-form-page">
+    <section class="task-heading">
+        <div>
+            <span class="task-eyebrow"><i class="bi bi-card-checklist"></i> SUA ORGANIZAÇÃO</span>
+            <h1>Detalhes da tarefa</h1>
+            <p>Confira as informações cadastradas.</p>
+        </div>
+        <g:link controller="tarefa" action="index" class="task-secondary-button"><i class="bi bi-arrow-left"></i> Voltar</g:link>
+    </section>
+    <section class="task-form-card task-detail-card">
+        <div class="task-detail-title"><span class="task-heading-icon"><i class="bi bi-clipboard-check"></i></span><div><h2>${tarefa.titulo}</h2><span class="task-status ${tarefa.status == 'Concluída' ? 'status-done' : (tarefa.status == 'Em andamento' ? 'status-progress' : 'status-pending')}">${tarefa.status}</span></div></div>
+        <dl class="task-detail-grid">
+            <div><dt>Descrição</dt><dd><g:if test="${tarefa.descricao}">${tarefa.descricao}</g:if><g:else><span class="task-muted">Nenhuma descrição informada.</span></g:else></dd></div>
+            <div><dt>Data de início</dt><dd><g:formatDate date="${tarefa.dataInicio}" format="dd/MM/yyyy" /></dd></div>
+            <div><dt>Data de conclusão</dt><dd><g:if test="${tarefa.dataConclusao}"><g:formatDate date="${tarefa.dataConclusao}" format="dd/MM/yyyy" /></g:if><g:else><span class="task-muted">Não definida</span></g:else></dd></div>
+            <g:if test="${tarefa.atividade}"><div><dt>Atividade relacionada</dt><dd>${tarefa.atividade}</dd></div></g:if>
+        </dl>
+        <div class="task-form-actions">
+            <g:link controller="tarefa" action="edit" resource="${this.tarefa}" class="task-primary-button"><i class="bi bi-pencil"></i> Editar tarefa</g:link>
+            <g:form resource="${this.tarefa}" controller="tarefa" method="DELETE" class="task-delete-form">
+                <button class="task-danger-button" type="submit" onclick="return confirm('Tem certeza de que deseja excluir esta tarefa?');"><i class="bi bi-trash"></i> Excluir</button>
+            </g:form>
+        </div>
+    </section>
 </div>
 </body>
 </html>
