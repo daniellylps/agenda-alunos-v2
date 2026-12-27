@@ -1,4 +1,3 @@
-```gsp
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -173,24 +172,7 @@
             Entre na sua conta para continuar.
         </p>
 
-        <g:if test="${params.tipo == 'ALUNO' || params.tipo == 'PROFESSOR'}">
-            <div class="perfil-escolhido">
-                <g:if test="${params.tipo == 'ALUNO'}">
-                    <i class="bi bi-mortarboard"></i> Acesso selecionado: Aluno
-                </g:if>
-                <g:else>
-                    <i class="bi bi-person-workspace"></i> Acesso selecionado: Professor
-                </g:else>
-            </div>
-        </g:if>
-
-        <g:if test="${flash.message}">
-            <div class="alert alert-danger">
-                ${flash.message}
-            </div>
-        </g:if>
-
-        <form action="${postUrl ?: '/login/authenticate'}" method="POST">
+        <form action="/login/authenticate" method="POST">
 
             <div class="mb-3">
                 <label for="username" class="form-label">Usuário</label>
@@ -228,26 +210,16 @@
 
             <br>
 
-            <g:if test="${params.tipo == 'ALUNO' || params.tipo == 'PROFESSOR'}">
-                <g:link controller="registro" action="create"
-                        params="[tipo: params.tipo]"
-                        class="register-link">
-                    Cadastre-se gratuitamente
-                </g:link>
-            </g:if>
-            <g:else>
-                <g:link controller="acesso" action="index"
-                        class="register-link">
-                    Escolha seu perfil para se cadastrar
-                </g:link>
-            </g:else>
+            <a href="/acesso/index" class="register-link">
+                Escolha seu perfil para se cadastrar
+            </a>
         </div>
 
         <div class="back-area">
-            <g:link controller="acesso" action="index" class="register-link">
+            <a href="/acesso/index" class="register-link">
                 <i class="bi bi-arrow-left"></i>
                 Voltar à seleção de perfil
-            </g:link>
+            </a>
         </div>
 
     </section>
@@ -256,4 +228,3 @@
 
 </body>
 </html>
-```

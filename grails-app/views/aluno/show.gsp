@@ -1,48 +1,136 @@
-@{ model="agenda.alunos.Aluno aluno" }
+
 <!DOCTYPE html>
 <html>
 <head>
-    <meta name="layout" content="main" />
-    <g:set var="entityName" value="${message(code: 'aluno.label', default: 'Aluno')}" />
-    <title><g:message code="default.show.label" args="[entityName]" /></title>
+    <meta name="layout" content="main"/>
+    <title>Ficha do Aluno | Agenda Alunos</title>
 </head>
 <body>
-<div id="content" role="main">
-    <div class="container">
-        <section class="row">
-            <a href="#show-aluno" class="visually-hidden-focusable" tabindex="-1"><g:message code="default.link.skip.label" default="Skip to content&hellip;"/></a>
-            <nav class="navbar navbar-expand-lg bg-body-tertiary">
-                <ul class="navbar-nav container-fluid">
-                    <li class="nav-item"><a class="nav-link btn" aria-label="Home" href="${createLink(uri: '/')}">
-                        <i class="bi-house"></i> <g:message code="default.home.label"/></a>
-                    </li>
-                    <li class="nav-item"><g:link class="nav-link btn" aria-label="List" action="index">
-                        <i class="bi-database"></i> <g:message code="default.list.label" args="[entityName]" /></g:link>
-                    </li>
-                    <li class="nav-item me-lg-auto">
-                        <g:link class="nav-link btn" aria-label="List" action="create"><i class="bi-database-add"></i> <g:message code="default.new.label" args="[entityName]" /></g:link>
-                    </li>
-                </ul>
-            </nav>
-        </section>
-        <section class="row">
-            <div id="show-aluno" class="col-12 content scaffold-show" role="main">
-                <h1><g:message code="default.show.label" args="[entityName]" /></h1>
-                <g:flashMessages />
-                <f:display bean="aluno" listClass="container" listItemClass="row mb-3" labelClass="form-label col-sm-3 text-sm-end" valueClass="col-sm-9" />
-                <g:form resource="${this.aluno}" controller="${controllerName}" method="DELETE">
-                    <fieldset class="bg-body-tertiary">
-                        <g:link class="btn btn-outline-primary" action="edit" resource="${this.aluno}" controller="${controllerName}">
-                            <i class="bi-pencil-square"></i> <g:message code="default.button.edit.label" default="Edit" />
-                        </g:link>
-                        <button class="btn btn-outline-primary" type="submit" onclick="return confirm('${message(code: 'default.button.delete.confirm.message', default: 'Are you sure?')}');">
-                            <i class="bi-trash"></i> ${message(code: 'default.button.delete.label', default: 'Delete')}
-                        </button>
-                    </fieldset>
-                </g:form>
-            </div>
-        </section>
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+        <div>
+            <span class="text-primary fw-semibold small text-uppercase">
+                Registro acadêmico
+            </span>
+            <h3 class="fw-bold text-dark mb-1">Ficha do aluno</h3>
+            <p class="text-muted mb-0">
+                Informações cadastrais e acompanhamento acadêmico.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <g:link action="index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Voltar
+            </g:link>
+
+            <g:link action="edit" id="${this.aluno?.id}"
+                    class="btn btn-primary">
+                <i class="bi bi-pencil me-1"></i> Editar
+            </g:link>
+        </div>
     </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                    <i class="bi bi-person-fill text-primary fs-2"></i>
+                </div>
+
+                <div>
+                    <h4 class="fw-bold mb-1">${this.aluno?.nome}</h4>
+                    <span class="text-muted">
+                        Matrícula: ${this.aluno?.matricula}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-person-vcard text-primary me-2"></i>
+                        Dados pessoais
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <p><strong>Nome:</strong> ${this.aluno?.nome}</p>
+                    <p><strong>E-mail:</strong> ${this.aluno?.email}</p>
+                    <p><strong>CPF:</strong> ${this.aluno?.cpf}</p>
+                    <p><strong>Matrícula:</strong> ${this.aluno?.matricula}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-mortarboard text-primary me-2"></i>
+                        Dados acadêmicos
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <p><strong>Curso:</strong> ${this.aluno?.curso}</p>
+                    <p><strong>Turma:</strong> ${this.aluno?.turma}</p>
+                    <p><strong>Usuário vinculado:</strong>
+                        ${this.aluno?.usuario?.login ?: 'Não informado'}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-journal-bookmark text-primary me-2"></i>
+                        Disciplinas vinculadas
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <h3 class="fw-bold text-primary">
+                        ${this.aluno?.disciplinas?.size() ?: 0}
+                    </h3>
+                    <p class="text-muted mb-0">
+                        Disciplinas associadas ao aluno.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-list-check text-primary me-2"></i>
+                        Tarefas vinculadas
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <h3 class="fw-bold text-primary">
+                        ${this.aluno?.tarefas?.size() ?: 0}
+                    </h3>
+                    <p class="text-muted mb-0">
+                        Tarefas associadas ao aluno.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 </div>
+
 </body>
 </html>

@@ -39,6 +39,12 @@ class DisciplinaController {
             }
         }
 
+        // Vincula o professor selecionado
+        def professorId = params.long('professor.id') ?: params.long('professor')
+        if (professorId) {
+            disciplina.professor = Professor.get(professorId)
+        }
+
         try {
             disciplinaService.save(disciplina)
         } catch (ValidationException e) {
@@ -73,6 +79,12 @@ class DisciplinaController {
             if (aluno) {
                 disciplina.addToAlunos(aluno)
             }
+        }
+
+        // Vincula o professor selecionado
+        def professorId = params.long('professor.id') ?: params.long('professor')
+        if (professorId) {
+            disciplina.professor = Professor.get(professorId)
         }
 
         try {

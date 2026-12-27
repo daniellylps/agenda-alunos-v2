@@ -16,12 +16,12 @@ class RegistroService {
         )
 
         Aluno aluno = new Aluno(
-            nome: dados.nome,
-            email: dados.email,
-            matricula: dados.matricula,
-            curso: dados.curso,
-            turma: dados.turma,
-            cpf: dados.cpf,
+            nome: dados.nome?.toString()?.trim(),
+            email: dados.email?.toString()?.trim(),
+            matricula: dados.matricula?.toString()?.trim(),
+            curso: dados.curso?.toString()?.trim(),
+            turma: dados.turma?.toString()?.trim(),
+            cpf: dados.cpf?.toString()?.trim(),
             usuario: usuario
         )
 
@@ -40,9 +40,9 @@ class RegistroService {
         )
 
         Professor professor = new Professor(
-            nome: dados.nome,
-            email: dados.email,
-            cpf: dados.cpf,
+            nome: dados.nome?.toString()?.trim(),
+            email: dados.email?.toString()?.trim(),
+            cpf: dados.cpf?.toString()?.trim(),
             usuario: usuario
         )
 
@@ -55,12 +55,22 @@ class RegistroService {
 
     private Usuario criarUsuario(String login, String senha) {
 
-        if (!login?.trim() || !senha) {
-            throw new IllegalArgumentException('Login e senha são obrigatórios.')
+        if (!login?.trim() || !senha?.trim()) {
+            throw new IllegalArgumentException(
+                'Login e senha são obrigatórios.'
+            )
+        }
+
+        String loginLimpo = login.trim()
+
+        if (Usuario.findByLogin(loginLimpo)) {
+            throw new IllegalArgumentException(
+                'Este login já está cadastrado.'
+            )
         }
 
         Usuario usuario = new Usuario(
-            login: login.trim(),
+            login: loginLimpo,
             senha: springSecurityService.encodePassword(senha)
         )
 

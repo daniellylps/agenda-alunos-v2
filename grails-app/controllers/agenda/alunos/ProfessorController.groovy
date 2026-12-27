@@ -1,4 +1,3 @@
-
 package agenda.alunos
 
 import grails.validation.ValidationException
@@ -11,29 +10,37 @@ class ProfessorController {
 
     static allowedMethods = [save: "POST", update: "PUT", delete: "DELETE"]
 
-    // Painel do professor
-    def painel() {
-        if (!springSecurityService.isLoggedIn()) {
-            redirect controller: 'login', action: 'auth'
-            return
-        }
+    def index(Integer max) {
+        params.max = Math.min(max ?: 10, 100)
+        respond professorService.list(params), model:[professorCount: professorService.count()]
+    }
 
+    def painel() {
         def usuario = springSecurityService.currentUser
         def professor = Professor.findByUsuario(usuario)
 
         if (!professor) {
-            render status: 404, text: 'Cadastro de professor não encontrado.'
+            flash.message = "Perfil de professor não encontrado."
+            redirect(uri: '/')
             return
         }
 
-        render view: 'painel', model: [professor: professor]
-    }
+        // Busca direta pelo professor no banco
+        def disciplinas = Disciplina.findAllByProfessor(professor, [sort: 'nome', order: 'asc'])
+        def atividades = disciplinas ? Atividade.findAllByDisciplinaInList(disciplinas, [sort: 'data', order: 'asc']) : []
+        def alunos = disciplinas ? disciplinas.collectMany { it.alunos ?: [] }.unique { it.id } : []
 
-    // Listagem de professores
-    def index(Integer max) {
-        params.max = Math.min(max ?: 10, 100)
-        respond professorService.list(params),
-                model: [professorCount: professorService.count()]
+        // Debug no terminal para conferir os IDs e quantidades
+        println "=== PAINEL PROFESSOR ==="
+        println "Usuario: ${usuario?.id} | Professor: ${professor?.id} - ${professor?.nome}"
+        println "Disciplinas: ${disciplinas?.size()} | Atividades: ${atividades?.size()} | Alunos: ${alunos?.size()}"
+
+        render(view: 'painel', model: [
+            professor: professor,
+            disciplinas: disciplinas,
+            atividades: atividades,
+            alunos: alunos
+        ])
     }
 
     def show(Serializable id) {
@@ -53,21 +60,16 @@ class ProfessorController {
         try {
             professorService.save(professor)
         } catch (ValidationException e) {
-            respond professor.errors, view: 'create'
+            respond professor.errors, view:'create'
             return
         }
 
         request.withFormat {
             form multipartForm {
-                flash.message = message(
-                    code: 'default.created.message',
-                    args: [message(code: 'professor.label', default: 'Professor'), professor.id]
-                )
+                flash.message = message(code: 'default.created.message', args: [message(code: 'professor.label', default: 'Professor'), professor.id])
                 redirect action: "show", id: professor.id, method: "GET"
             }
-            '*' {
-                respond professor, [status: CREATED]
-            }
+            '*' { respond professor, [status: CREATED] }
         }
     }
 
@@ -84,21 +86,16 @@ class ProfessorController {
         try {
             professorService.save(professor)
         } catch (ValidationException e) {
-            respond professor.errors, view: 'edit'
+            respond professor.errors, view:'edit'
             return
         }
 
         request.withFormat {
             form multipartForm {
-                flash.message = message(
-                    code: 'default.updated.message',
-                    args: [message(code: 'professor.label', default: 'Professor'), professor.id]
-                )
+                flash.message = message(code: 'default.updated.message', args: [message(code: 'professor.label', default: 'Professor'), professor.id])
                 redirect action: "show", id: professor.id, method: "GET"
             }
-            '*' {
-                respond professor, [status: OK]
-            }
+            '*'{ respond professor, [status: OK] }
         }
     }
 
@@ -112,30 +109,20 @@ class ProfessorController {
 
         request.withFormat {
             form multipartForm {
-                flash.message = message(
-                    code: 'default.deleted.message',
-                    args: [message(code: 'professor.label', default: 'Professor'), id]
-                )
-                redirect action: "index", method: "GET"
+                flash.message = message(code: 'default.deleted.message', args: [message(code: 'professor.label', default: 'Professor'), id])
+                redirect action:"index", method:"GET"
             }
-            '*' {
-                render status: NO_CONTENT
-            }
+            '*'{ render status: NO_CONTENT }
         }
     }
 
     protected void notFound() {
         request.withFormat {
             form multipartForm {
-                flash.message = message(
-                    code: 'default.not.found.message',
-                    args: [message(code: 'professor.label', default: 'Professor'), params.id]
-                )
+                flash.message = message(code: 'default.not.found.message', args: [message(code: 'professor.label', default: 'Professor'), params.id])
                 redirect action: "index", method: "GET"
             }
-            '*' {
-                render status: NOT_FOUND
-            }
+            '*'{ render status: NOT_FOUND }
         }
     }
 }

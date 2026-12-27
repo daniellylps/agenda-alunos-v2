@@ -15,13 +15,22 @@ class RegistroController {
         String senha = params.senha?.toString()
         String confirmarSenha = params.confirmarSenha?.toString()
 
+        // Verifica o perfil selecionado
         if (!(tipo in ['ALUNO', 'PROFESSOR'])) {
             flash.error = 'Selecione um perfil válido.'
             redirect controller: 'acesso', action: 'index'
             return
         }
 
-        if (!senha || senha != confirmarSenha) {
+        // Verifica se as senhas foram preenchidas
+        if (!senha || !confirmarSenha) {
+            flash.error = 'Preencha os campos de senha.'
+            redirect action: 'create', params: [tipo: tipo]
+            return
+        }
+
+        // Verifica se as senhas são iguais
+        if (senha != confirmarSenha) {
             flash.error = 'As senhas não coincidem. Verifique e tente novamente.'
             redirect action: 'create', params: [tipo: tipo]
             return
@@ -29,6 +38,7 @@ class RegistroController {
 
         try {
 
+            // Realiza o cadastro conforme o perfil
             if (tipo == 'ALUNO') {
                 registroService.registrarAluno(params)
             } else {

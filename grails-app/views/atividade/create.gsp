@@ -1,52 +1,103 @@
-@{ model="agenda.alunos.Atividade atividade" }
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
     <meta name="layout" content="main" />
-    <g:set var="entityName" value="${message(code: 'atividade.label', default: 'Atividade')}" />
-    <title><g:message code="default.create.label" args="[entityName]" /></title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nova atividade | Agenda Alunos</title>
 </head>
 <body>
-<div id="content" role="main">
-    <div class="container">
-        <section class="row">
-            <a href="#create-atividade" class="visually-hidden-focusable" tabindex="-1"><g:message code="default.link.skip.label" default="Skip to content&hellip;"/></a>
-            <nav class="navbar navbar-expand-lg bg-body-tertiary">
-                <ul class="navbar-nav container-fluid">
-                    <li class="nav-item"><a class="nav-link btn" aria-label="Home" href="${createLink(uri: '/')}">
-                        <i class="bi-house"></i> <g:message code="default.home.label"/></a>
-                    </li>
-                    <li class="nav-item me-lg-auto"><g:link class="nav-link btn" aria-label="List" action="index">
-                        <i class="bi-database"></i> <g:message code="default.list.label" args="[entityName]" /></g:link>
-                    </li>
-                </ul>
-            </nav>
-        </section>
-        <section class="row">
-            <div id="create-atividade" class="col-12 content scaffold-create" role="main">
-                <h1><g:message code="default.create.label" args="[entityName]" /></h1>
-                <g:flashMessages />
-                <g:hasErrors bean="${this.atividade}">
-                    <ul class="alert alert-danger list-unstyled" role="alert">
-                        <g:eachError bean="${this.atividade}" var="error">
-                            <li <g:if test="${error in org.springframework.validation.FieldError}">data-field-id="${error.field}"</g:if>><i class="bi-exclamation-circle"></i> <g:message error="${error}"/></li>
-                        </g:eachError>
-                    </ul>
-                </g:hasErrors>
-                <h1>${controllerName}</h1>
-                <g:form resource="${this.atividade}" controller="${controllerName}" method="POST">
-                    <fieldset class="form">
-                        <f:all bean="atividade" class="row" requiredClass="mb-3 required" labelClass="col-sm-2 col-form-label text-sm-end" divClass="col-sm-10" widget-class="form-control" widget-invalidClass="is-invalid" widget-selectDateClass="w-auto form-select d-inline" widget-checkBoxClass="form-check-input align-middle" />
-                    </fieldset>
-                    <fieldset class="bg-body-tertiary">
-                        <button class="btn btn-outline-primary" type="submit">
-                            <i class="bi-floppy"></i> ${message(code: 'default.button.create.label', default: 'Create')}
-                        </button>
-                    </fieldset>
-                </g:form>
+<div class="task-page task-form-page">
+    <section class="task-heading">
+        <div>
+            <span class="task-eyebrow"><i class="bi bi-plus-circle"></i> ORGANIZE SUA ROTINA</span>
+            <h1>Nova atividade</h1>
+            <p>Preencha as informações para organizar sua atividade.</p>
+        </div>
+        <g:link controller="atividade" action="index" class="task-secondary-button"><i class="bi bi-arrow-left"></i> Voltar</g:link>
+    </section>
+
+    <g:if test="${flash.message}">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            ${flash.message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+        </div>
+    </g:if>
+
+    <g:hasErrors bean="${this.atividade}">
+        <div class="alert alert-danger" role="alert">
+            <strong>Confira os campos:</strong>
+            <ul class="mb-0 mt-2">
+                <g:eachError bean="${this.atividade}" var="error">
+                    <li><g:message error="${error}" /></li>
+                </g:eachError>
+            </ul>
+        </div>
+    </g:hasErrors>
+
+    <section class="task-form-card">
+        <div class="task-form-intro">
+            <span class="task-heading-icon"><i class="bi bi-calendar-plus"></i></span>
+            <div>
+                <h2>Informações da atividade</h2>
+                <p>Os campos obrigatórios devem ser preenchidos.</p>
             </div>
-        </section>
-    </div>
+        </div>
+
+        <g:form resource="${this.atividade}" controller="atividade" method="POST">
+            <div class="row g-3 mt-1">
+                <div class="col-12">
+                    <label for="titulo" class="form-label fw-semibold">Título da atividade <span class="text-danger">*</span></label>
+                    <g:textField name="titulo" value="${this.atividade?.titulo}" class="form-control" placeholder="Ex: Lista de exercícios..." required="true" />
+                </div>
+
+                <div class="col-12">
+                    <label for="descricao" class="form-label fw-semibold">Descrição</label>
+                    <g:textArea name="descricao" value="${this.atividade?.descricao}" class="form-control" rows="3" placeholder="Detalhes ou orientações..." />
+                </div>
+
+                <div class="col-12">
+                    <label for="disciplina" class="form-label fw-semibold">Disciplina</label>
+                    <g:select name="disciplina.id" from="${agenda.alunos.Disciplina.list()}" optionKey="id" value="${this.atividade?.disciplina?.id ?: params['disciplina.id']}" noSelection="['': 'Selecione uma disciplina...']" class="form-select" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="data" class="form-label fw-semibold">Data</label>
+                    <input type="date" id="data" name="data" value="${this.atividade?.data ? formatDate(date: this.atividade.data, format: 'yyyy-MM-dd') : ''}" class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="horaInicio" class="form-label fw-semibold">Hora de início</label>
+                    <input type="time" id="horaInicio" name="horaInicio" value="${this.atividade?.horaInicio ?: ''}" class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="horaFim" class="form-label fw-semibold">Hora de término</label>
+                    <input type="time" id="horaFim" name="horaFim" value="${this.atividade?.horaFim ?: ''}" class="form-control" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="categoria" class="form-label fw-semibold">Categoria</label>
+                    <g:textField name="categoria" value="${this.atividade?.categoria}" class="form-control" placeholder="Ex: Prova, Trabalho..." />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="prioridade" class="form-label fw-semibold">Prioridade</label>
+                    <g:select name="prioridade" from="${['Baixa', 'Média', 'Alta']}" value="${this.atividade?.prioridade}" noSelection="['': 'Selecione...']" class="form-select" />
+                </div>
+
+                <div class="col-md-4">
+                    <label for="status" class="form-label fw-semibold">Status</label>
+                    <g:select name="status" from="${['Pendente', 'Em andamento', 'Concluída']}" value="${this.atividade?.status}" noSelection="['': 'Selecione...']" class="form-select" />
+                </div>
+            </div>
+
+            <div class="task-form-actions mt-4">
+                <g:link controller="atividade" action="index" class="task-secondary-button">Cancelar</g:link>
+                <button class="task-primary-button" type="submit"><i class="bi bi-check2"></i> Salvar atividade</button>
+            </div>
+        </g:form>
+    </section>
 </div>
 </body>
 </html>
