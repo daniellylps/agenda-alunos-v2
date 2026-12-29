@@ -1,4 +1,3 @@
-
 package agenda.alunos
 
 class RegistroController {
@@ -6,39 +5,39 @@ class RegistroController {
     RegistroService registroService
 
     def create() {
-        [tipo: params.tipo]
+        String tipo = params.tipo?.toString()?.trim()?.toUpperCase()
+        if (!(tipo in ['ALUNO', 'PROFESSOR'])) {
+            flash.error = 'Selecione se o cadastro será de aluno ou professor.'
+            redirect controller: 'acesso', action: 'index'
+            return
+        }
+        [tipo: tipo]
     }
 
     def save() {
-
-        String tipo = params.tipo?.toString()?.toUpperCase()
+        String tipo = params.tipo?.toString()?.trim()?.toUpperCase()
         String senha = params.senha?.toString()
         String confirmarSenha = params.confirmarSenha?.toString()
 
-        // Verifica o perfil selecionado
         if (!(tipo in ['ALUNO', 'PROFESSOR'])) {
             flash.error = 'Selecione um perfil válido.'
             redirect controller: 'acesso', action: 'index'
             return
         }
 
-        // Verifica se as senhas foram preenchidas
-        if (!senha || !confirmarSenha) {
-            flash.error = 'Preencha os campos de senha.'
+        if (!senha || senha.length() < 6) {
+            flash.error = 'A senha deve ter pelo menos 6 caracteres.'
             redirect action: 'create', params: [tipo: tipo]
             return
         }
 
-        // Verifica se as senhas são iguais
-        if (senha != confirmarSenha) {
+        if (!confirmarSenha || senha != confirmarSenha) {
             flash.error = 'As senhas não coincidem. Verifique e tente novamente.'
             redirect action: 'create', params: [tipo: tipo]
             return
         }
 
         try {
-
-            // Realiza o cadastro conforme o perfil
             if (tipo == 'ALUNO') {
                 registroService.registrarAluno(params)
             } else {
@@ -46,17 +45,11 @@ class RegistroController {
             }
 
             flash.message = 'Cadastro realizado com sucesso! Faça login para continuar.'
-
-            redirect controller: 'login',
-                     action: 'auth',
-                     params: [tipo: tipo]
-
+            redirect controller: 'login', action: 'auth', params: [tipo: tipo]
         } catch (Exception e) {
-
-            log.error("ERRO AO REALIZAR CADASTRO: ", e)
-
-            flash.error = 'Não foi possível realizar o cadastro. Verifique os dados informados.'
-
+            log.error('ERRO AO REALIZAR CADASTRO', e)
+            flash.error = e instanceof IllegalArgumentException ? e.message :
+                    'Não foi possível realizar o cadastro. Verifique se os dados já estão cadastrados.'
             redirect action: 'create', params: [tipo: tipo]
         }
     }

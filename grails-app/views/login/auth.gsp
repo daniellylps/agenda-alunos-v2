@@ -149,6 +149,8 @@
 
 <body>
 
+<g:set var="tipoPerfil" value="${(params.tipo ?: '').toString().toUpperCase()}"/>
+
 <div class="login-container">
 
     <section class="login-brand">
@@ -172,7 +174,23 @@
             Entre na sua conta para continuar.
         </p>
 
-        <form action="/login/authenticate" method="POST">
+        <g:if test="${tipoPerfil in ['ALUNO', 'PROFESSOR']}">
+            <div class="perfil-escolhido">
+                Perfil: <g:if test="${tipoPerfil == 'ALUNO'}">Aluno</g:if><g:else>Professor</g:else>
+            </div>
+        </g:if>
+
+        <g:if test="${flash.message}">
+            <div class="alert alert-success" role="alert">${flash.message}</div>
+        </g:if>
+        <g:if test="${flash.error}">
+            <div class="alert alert-danger" role="alert">${flash.error}</div>
+        </g:if>
+        <g:if test="${params.loginError}">
+            <div class="alert alert-danger" role="alert">Login ou senha incorretos. Tente novamente.</div>
+        </g:if>
+
+        <form action="${createLink(controller: 'login', action: 'authenticate')}" method="POST">
 
             <div class="mb-3">
                 <label for="username" class="form-label">Usuário</label>
@@ -210,9 +228,9 @@
 
             <br>
 
-            <a href="/acesso/index" class="register-link">
-                Escolha seu perfil para se cadastrar
-            </a>
+            <g:link controller="registro" action="create" params="${tipoPerfil ? [tipo: tipoPerfil] : [:]}" class="register-link">
+                Criar conta
+            </g:link>
         </div>
 
         <div class="back-area">

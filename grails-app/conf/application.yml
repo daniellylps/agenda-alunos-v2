@@ -54,7 +54,7 @@ grails:
                 className: 'agenda.alunos.Role'
 
             successHandler:
-                defaultTargetUrl: '/aluno/painel'
+                defaultTargetUrl: '/acesso/index'
                 alwaysUseDefault: true
             securityConfigType: InterceptUrlMap
 
@@ -68,3 +68,7 @@ grails:
                 - { pattern: '/**/css/**', access: ['permitAll'] }
                 - { pattern: '/**/images/**', access: ['permitAll'] }
                 - { pattern: '/**', access: ['IS_AUTHENTICATED_FULLY'] }
+spring:
+    devtools:
+        restart:
+            enabled: false

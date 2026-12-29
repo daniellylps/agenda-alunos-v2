@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
 
-    <title>Criar Conta | Agenda Alunos</title>
+    <title>Criar conta | Agenda Alunos</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
@@ -299,8 +299,13 @@
                 </p>
             </div>
 
+            <g:if test="${flash.error}">
+                <div class="alert alert-danger py-2 px-3 small" role="alert">
+                    ${flash.error}
+                </div>
+            </g:if>
             <g:if test="${flash.message}">
-                <div class="alert alert-warning py-2 px-3 small" role="alert">
+                <div class="alert alert-success py-2 px-3 small" role="alert">
                     ${flash.message}
                 </div>
             </g:if>
@@ -348,7 +353,11 @@
                     </div>
                     <div class="col-12 col-sm-6">
                         <label for="senha" class="form-label">Senha</label>
-                        <input type="password" name="senha" id="senha" class="form-control" placeholder="Mín. 6 caracteres" required="required"/>
+                        <input type="password" name="senha" id="senha" class="form-control" placeholder="Mín. 6 caracteres" minlength="6" required="required" autocomplete="new-password"/>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label for="confirmarSenha" class="form-label">Confirmar senha</label>
+                        <input type="password" name="confirmarSenha" id="confirmarSenha" class="form-control" placeholder="Digite a senha novamente" minlength="6" required="required" autocomplete="new-password"/>
                     </div>
                 </div>
 
